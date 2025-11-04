@@ -1,0 +1,22 @@
+@import '@angular/material/prebuilt-themes/azure-blue.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* You can add global styles to this file, and also import other style files */
+
+/* Ensure Material Design variables are available globally */
+html {
+  --mat-sys-surface-container-lowest: #ffffff;
+  --mat-sys-outline-variant: #e0e0e0;
+  --mat-sys-surface-bright: #f5f5f5;
+  --mat-sys-on-secondary-fixed: #333333;
+
+  /* Additional Material theme fallbacks */
+  --mat-sys-title-medium-size: 16px;
+  --mat-sys-title-medium-weight: 500;
+  --mat-sys-label-large-size: 14px;
+  --mat-sys-title-large-line-height: 1.5;
+  --mat-sys-title-large-weight: 500;
+}

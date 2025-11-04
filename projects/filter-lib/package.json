@@ -1,0 +1,19 @@
+{
+  "name": "filter-lib",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/common": "^20.3.0",
+    "@angular/core": "^20.3.0",
+    "@angular/cdk": "^20.0.0",
+    "@angular/material": "^20.0.0",
+    "@angular/router": "^20.3.0",
+    "@angular/forms": "^20.3.0",
+    "rxjs": "~8.0.0",
+    "ngx-skeleton-loader": "^9.0.0",
+    "ngx-logger": "^5.0.0"
+  },
+  "dependencies": {
+    "tslib": "^2.3.0"
+  },
+  "sideEffects": false
+}

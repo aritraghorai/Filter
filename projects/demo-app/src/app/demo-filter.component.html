@@ -1,0 +1,83 @@
+<div class="filter-demo-container p-6 max-w-7xl mx-auto">
+  <!-- Header -->
+  <div class="mb-8">
+    <h2 class="text-2xl font-bold text-gray-800 mb-4">🔍 Advanced Filter Library Demo</h2>
+    <p class="text-gray-600">
+      Experience the powerful DftFilterComponent with Material Design, multiple filter types,
+      and advanced query parameter synchronization.
+    </p>
+  </div>
+
+  <!-- Advanced Filter Component -->
+  <div class="mb-8">
+    <dft-mat-filter [filters]="filterItems()" [enableQueryParam]="true" [showFilterIcon]="true"
+      [inputPlaceholder]="'Search filters...'" (onApplied)="onFiltersApplied($event)" class="block">
+    </dft-mat-filter>
+  </div>
+
+  <!-- Results Summary -->
+  <div class="mb-6 p-4 bg-blue-50 border border-blue-200 rounded-lg">
+    <div class="flex items-center justify-between">
+      <div>
+        <p class="text-blue-800 font-medium">
+          Showing {{ filteredProducts().length }} of {{ sampleProducts.length }} products
+        </p>
+        @if (appliedFiltersList().length > 0) {
+        <p class="text-blue-600 text-sm mt-1">
+          {{ appliedFiltersList().length }} filter{{ appliedFiltersList().length !== 1 ? 's' : '' }} applied
+        </p>
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- Applied Filters Display -->
+  @if (appliedFiltersList().length > 0) {
+  <div class="mb-6">
+    <h3 class="text-lg font-semibold text-gray-800 mb-3">Applied Filters:</h3>
+    <div class="flex flex-wrap gap-2">
+      @for (filter of appliedFiltersList(); track filter.name) {
+      <div class="inline-flex items-center px-3 py-1 bg-gray-100 text-gray-800 text-sm rounded-full">
+        <span class="font-medium">{{ filter.name }}:</span>
+        <span class="ml-1">{{ filter.value }}</span>
+      </div>
+      }
+    </div>
+  </div>
+  }
+
+  <!-- Results Grid -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    @for (item of filteredProducts(); track item.id) {
+    <div
+      class="bg-white border border-gray-200 rounded-lg p-6 shadow-sm hover:shadow-md transition-shadow duration-200">
+      <div class="flex items-start justify-between mb-3">
+        <h3 class="text-lg font-semibold text-gray-900">{{ item.name }}</h3>
+        <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium" [class]="item.inStock
+              ? 'bg-green-100 text-green-800'
+              : 'bg-red-100 text-red-800'">
+          {{ item.inStock ? 'In Stock' : 'Out of Stock' }}
+        </span>
+      </div>
+
+      <div class="space-y-2">
+        <p class="text-gray-600">
+          <span class="font-medium">Category:</span> {{ item.category }}
+        </p>
+        <p class="text-gray-600">
+          <span class="font-medium">Brand:</span> {{ item.brand }}
+        </p>
+        <p class="text-gray-900 font-semibold">
+          <span class="font-medium">Price:</span> ${{ item.price }}
+        </p>
+      </div>
+    </div>
+    } @empty {
+    <div class="col-span-full text-center py-12">
+      <div class="text-gray-400 text-xl mb-4">🔍</div>
+      <p class="text-gray-500 text-lg font-medium">No products match your filters</p>
+      <p class="text-gray-400 text-sm mt-2">Try adjusting your search criteria</p>
+    </div>
+    }
+  </div>
+</div>
