@@ -173,6 +173,9 @@ export const DftFilterStore = signalStore(
                 (val, x) => (x.name.toLowerCase() === it.name.toLowerCase() ? x.value : val),
                 it.applied ? it.value : null
               );
+              if (it.applied === false) {
+                appliedValue = null;
+              }
 
               store._logger?.debug(TAG, store.id(), 'AppliedValue', {
                 filter: it.name,

@@ -20,6 +20,7 @@ export class DemoFilterComponent {
       price: 1299,
       brand: 'TechCorp',
       inStock: true,
+      state: 'MH',
     },
     {
       id: 2,
@@ -28,6 +29,7 @@ export class DemoFilterComponent {
       price: 29,
       brand: 'TechCorp',
       inStock: false,
+      state: 'MH',
     },
     {
       id: 3,
@@ -36,6 +38,7 @@ export class DemoFilterComponent {
       price: 199,
       brand: 'ComfortCorp',
       inStock: true,
+      state: 'MH',
     },
     {
       id: 4,
@@ -44,6 +47,7 @@ export class DemoFilterComponent {
       price: 299,
       brand: 'ErgoCorp',
       inStock: true,
+      state: 'MH',
     },
     {
       id: 5,
@@ -52,6 +56,7 @@ export class DemoFilterComponent {
       price: 15,
       brand: 'DrinkCorp',
       inStock: true,
+      state: 'SH',
     },
     {
       id: 6,
@@ -60,6 +65,7 @@ export class DemoFilterComponent {
       price: 799,
       brand: 'MobileCorp',
       inStock: true,
+      state: 'SH',
     },
   ];
 
@@ -176,7 +182,7 @@ export class DemoFilterComponent {
     try {
       this.appliedFiltersList.set(filters);
 
-      // 🟢 Find selected country (if any)
+      // parent-child filter logic
       for (const [parentName, childName] of [['country', 'state']]) {
         //get the parent value from filter
         const parentValue = filters.find((filter) => filter.name === parentName)?.value;
@@ -210,11 +216,16 @@ export class DemoFilterComponent {
           );
           console.log(' child', child);
         } else if (parentValue) {
+          child = structuredClone(
+            this.items.find((item) => item.name === childName) as DftFilterItem
+          );
           child.disabled = false;
           child.parentValue = parentValue;
           child.appliedOrder = 1;
           child.value = null;
-          child.options?.filter((option) => option.parentValue === parentValue);
+          child.options = child.options?.filter((option) => option.parentValue === parentValue);
+          parent.value = parentValue;
+          parent.applied = true;
         } else {
           continue;
         }
@@ -231,6 +242,55 @@ export class DemoFilterComponent {
           })
         );
         console.log('Updated filter items', this.filterItems());
+      }
+      // mutally exclusive filter logic can be added here
+      for (const [condition1, condition2] of [['category', 'brand']]) {
+        const condition1Value = filters.find((filter) => filter.name === condition1)?.value;
+        const condition2Value = filters.find((filter) => filter.name === condition2)?.value;
+
+        const condition1Filter = structuredClone(
+          this.filterItems().find((item) => item.name === condition1) as DftFilterItem
+        );
+        const condition2Filter = structuredClone(
+          this.filterItems().find((item) => item.name === condition2) as DftFilterItem
+        );
+
+        if (!condition1Value && !condition2Value) {
+          if (!condition1Filter.disabled && !condition2Filter.disabled) {
+            continue;
+          }
+          condition1Filter.disabled = false;
+          condition1Filter.value = null;
+          condition1Filter.applied = false;
+
+          condition2Filter.disabled = false;
+          condition2Filter.value = null;
+          condition2Filter.applied = false;
+        } else if (condition1Value) {
+          condition1Filter.applied = true;
+          condition1Filter.value = condition1Value;
+          condition2Filter.applied = false;
+          condition2Filter.value = null;
+          condition2Filter.disabled = true;
+        } else if (condition2Value) {
+          condition2Filter.applied = true;
+          condition2Filter.value = condition2Value;
+          condition1Filter.applied = false;
+          condition1Filter.value = null;
+          condition1Filter.disabled = true;
+        }
+
+        this.filterItems.update((item) =>
+          item.map((i) => {
+            if (i.name === condition1) {
+              return condition1Filter;
+            }
+            if (i.name === condition2) {
+              return condition2Filter;
+            }
+            return i;
+          })
+        );
       }
 
       // Apply filtering logic
@@ -263,6 +323,7 @@ export class DemoFilterComponent {
             break;
 
           case 'state':
+            filtered = filtered.filter((p) => p.state === filter.value);
             break;
 
           case 'price':
